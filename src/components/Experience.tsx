@@ -14,22 +14,26 @@ export function Experience() {
             Enterprise Engineering Experience
           </h2>
           <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
-            Delivering dependable backend workflows and production banking systems.
+            Delivering dependable backend workflows, cloud-native services, and production banking systems.
           </p>
         </div>
 
         <div className="relative pl-6 sm:pl-10 border-l border-zinc-200 dark:border-white/[0.1] space-y-8">
-          {PROFILE.experience.map((exp) => (
+          {PROFILE.experience.map((exp, idx) => (
             <motion.div
               key={`${exp.organization}-${exp.role}`}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.45 }}
+              transition={{ duration: 0.45, delay: idx * 0.06 }}
               className="relative"
             >
               {/* Timeline node */}
-              <div className="absolute -left-[33px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-indigo-500 ring-4 ring-zinc-50 dark:ring-[#07080B]" />
+              <div
+                className={`absolute -left-[33px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full ring-4 ring-zinc-50 dark:ring-[#07080B] ${
+                  idx === 0 ? 'bg-indigo-500' : 'bg-sky-500'
+                }`}
+              />
 
               <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#0D0F16] border border-zinc-200/90 dark:border-white/[0.08] shadow-sm space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-zinc-200/80 dark:border-white/[0.07]">
@@ -46,8 +50,14 @@ export function Experience() {
                       </p>
                     </div>
                   </div>
-                  <span className="self-start sm:self-auto px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
-                    Current · {exp.domain}
+                  <span
+                    className={`self-start sm:self-auto px-3 py-1 rounded-full text-xs font-mono border ${
+                      idx === 0
+                        ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/20'
+                        : 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/20'
+                    }`}
+                  >
+                    {exp.badge}
                   </span>
                 </div>
 

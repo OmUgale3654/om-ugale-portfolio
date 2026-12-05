@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Download, ExternalLink, Github, Linkedin, Mail, ShieldCheck } from 'lucide-react';
+import { Download, ExternalLink, Github, Linkedin, Mail, MessageCircle } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 
 interface ContactProps {
@@ -103,25 +103,25 @@ export function Contact({ onOpenResume }: ContactProps) {
               </a>
 
               <a
-                href={PROFILE.links.credlyAws}
+                href={PROFILE.links.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between p-4 rounded-2xl bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200/80 dark:border-white/[0.08] hover:border-amber-500/40 transition-colors group"
+                className="flex items-center justify-between p-4 rounded-2xl bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200/80 dark:border-white/[0.08] hover:border-emerald-500/40 transition-colors group"
               >
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
-                    <ShieldCheck className="w-5 h-5" />
+                  <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                    <MessageCircle className="w-5 h-5" />
                   </div>
                   <div>
                     <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                      AWS Credly Verification
+                      WhatsApp
                     </p>
                     <p className="text-xs font-mono text-zinc-500 dark:text-zinc-400">
-                      Solutions Architect - Associate
+                      Chat on WhatsApp
                     </p>
                   </div>
                 </div>
-                <ExternalLink className="w-4 h-4 text-zinc-400 group-hover:text-amber-500 transition-colors" />
+                <ExternalLink className="w-4 h-4 text-zinc-400 group-hover:text-emerald-500 transition-colors" />
               </a>
 
               {PROFILE.contactEmail && (
