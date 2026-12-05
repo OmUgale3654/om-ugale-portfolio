@@ -1,0 +1,176 @@
+import { ProjectItem } from '../types/portfolio';
+
+export const FEATURED_PROJECTS: ProjectItem[] = [
+  {
+    id: 'serverless-order-engine',
+    name: 'Serverless Order Engine',
+    tagline: 'High-Throughput Event-Driven Bulk Order Ingestion Pipeline',
+    status: 'Production / Verified',
+    description:
+      'An asynchronous, event-driven bulk order ingestion and processing engine engineered to eliminate thread exhaustion and connection choke during flash-sale traffic spikes. Decouples S3/MinIO file staging from Spring Cloud Function serverless execution and multi-row JDBC batch persistence.',
+    technologies: [
+      'Java 22',
+      'Spring Boot 3.3',
+      'Spring Cloud Function',
+      'AWS Lambda',
+      'Amazon S3',
+      'PostgreSQL 16',
+      'React',
+      'TypeScript',
+      'Docker',
+      'Terraform / AWS SAM',
+    ],
+    features: [
+      'Instant HTTP 202 Accepted upload staging (< 20 ms API response) with unique batchId tracking.',
+      'O(1) memory streaming token parsing for large JSON arrays and CSV payloads via Jackson & Commons CSV.',
+      'Row-level resilience isolating malformed orders into failed_orders without aborting valid batches.',
+      'Strict idempotency guard via database unique constraints on processed_events and idempotency_key.',
+      'JDBC multi-row batching (reWriteBatchedInserts=true) with exponential-backoff retry handling.',
+    ],
+    highlights: [
+      '10,101 req/s JDBC batch insert (4.42x speedup over individual inserts)',
+      '83.5% verified backend test coverage (JUnit 5, Mockito, JaCoCo)',
+      '0.359 ms average indexed primary-key order lookup latency',
+    ],
+    architecture: {
+      title: 'Event-Driven Ingestion & Persistence Flow',
+      nodes: [
+        { label: 'React Dashboard / Client', detail: 'Multipart JSON/CSV Upload (<20ms 202)' },
+        { label: 'Amazon S3 / MinIO', detail: 'ObjectCreated Event Trigger' },
+        { label: 'AWS Lambda (Spring Cloud Fn)', detail: 'Streaming Parser & Cache Validator' },
+        { label: 'PostgreSQL 16 + HikariCP', detail: 'Batch Inserts + Idempotency + failed_orders' },
+      ],
+    },
+    githubUrl: 'https://github.com/OmUgale3654/serverless-order-engine',
+    liveDemoUrl: 'https://serverless-order-engine.vercel.app',
+  },
+  {
+    id: 'cloudcart',
+    name: 'CloudCart',
+    tagline: 'Cloud-Native Microservices E-Commerce Platform with Saga Orchestration',
+    status: 'Production / Verified',
+    description:
+      'An enterprise-grade distributed e-commerce platform built across 8 Spring Boot 3 microservices and an Angular 18 storefront. Implements Orchestrated Saga checkout with compensating rollbacks, pessimistic database locking against overselling, and database-per-service isolation.',
+    technologies: [
+      'Java 21',
+      'Spring Boot 3.3',
+      'Spring Cloud Gateway',
+      'Angular 18',
+      'TypeScript',
+      'PostgreSQL 16',
+      'Docker Compose',
+      'Kubernetes',
+      'AWS ECS / RDS',
+      'Jenkins / GitHub Actions',
+    ],
+    features: [
+      'Spring Cloud Gateway edge routing with stateless HMAC-SHA256 JWT authentication and RBAC.',
+      'Orchestrated Saga checkout across Order, Inventory, Payment, Cart, and Notification services with automatic compensating stock release on payment failure.',
+      'Hibernate PESSIMISTIC_WRITE locking (SELECT ... FOR UPDATE) preventing concurrent inventory overselling.',
+      'Database-per-service isolation across 7 logical PostgreSQL schemas managed independently via Flyway.',
+      'Resilience4j circuit breakers, OpenFeign service contracts, and X-Correlation-ID distributed MDC tracing.',
+    ],
+    highlights: [
+      '8 containerized services + Angular 18 SPA storefront & admin dashboard',
+      '7 isolated PostgreSQL databases with Flyway versioned migrations',
+      'Kubernetes manifests, Terraform IaC, and Jenkins/GitHub Actions CI/CD',
+    ],
+    architecture: {
+      title: 'Microservices & Saga Checkout Topology',
+      nodes: [
+        { label: 'Angular 18 SPA', detail: 'Storefront & Executive Admin UI' },
+        { label: 'Spring Cloud Gateway', detail: 'JWT Auth, RBAC & Correlation ID' },
+        { label: 'Order Saga Orchestrator', detail: 'OpenFeign + Resilience4j + Rollbacks' },
+        { label: '7 Domain Services & DBs', detail: 'User, Product, Cart, Inventory, Payment, Notify' },
+      ],
+    },
+    githubUrl: 'https://github.com/OmUgale3654/cloudcart',
+    liveDemoUrl: 'https://cloudcart-kappa.vercel.app',
+  },
+  {
+    id: 'bugpilot',
+    name: 'BugPilot — AI Testing Agent',
+    tagline: 'Autonomous AI-Assisted End-to-End Testing & Defect Discovery Agent',
+    status: 'Active Development',
+    description:
+      'An intelligent testing agent project combining LLM reasoning with browser automation and protocol-driven tooling to explore web workflows, surface UI regressions, and assist developer QA cycles. Public repository release is currently in preparation.',
+    technologies: [
+      'Python',
+      'FastAPI',
+      'Playwright',
+      'LLM Integration',
+      'Generative AI',
+      'MCP',
+    ],
+    features: [
+      'Designed around automated browser interaction and AI-guided test-step orchestration.',
+      'Combines Playwright execution with LLM integration and MCP tooling patterns.',
+      'Repository source and documentation are pending public publication on GitHub.',
+    ],
+    architecture: {
+      title: 'Agentic Testing Concept Workflow',
+      nodes: [
+        { label: 'Target Web App', detail: 'Live DOM & Accessibility Tree' },
+        { label: 'Playwright Runner', detail: 'Deterministic Browser Actions' },
+        { label: 'LLM + MCP Engine', detail: 'Step Planning & Assertion Analysis' },
+        { label: 'Defect Diagnostics', detail: 'Reproducible Failure Context' },
+      ],
+    },
+    githubUrl: 'https://github.com/OmUgale3654',
+  },
+  {
+    id: 'wasteless-ai',
+    name: 'WasteLess-AI',
+    tagline: 'ML Spoilage-Risk Estimation & Expiry-Aware Recipe Recommendation System',
+    status: 'Production / Verified',
+    description:
+      'A full-stack, research-backed AI application helping households reduce food waste through supervised spoilage-risk prediction and multi-criteria recipe ranking. Includes empirical benchmarking, ablation studies, and hard allergen-safety constraints.',
+    technologies: [
+      'Python',
+      'Flask',
+      'SQLAlchemy',
+      'SQLite',
+      'scikit-learn',
+      'pandas / NumPy',
+      'React 18',
+      'Vite',
+      'pytest',
+      'Docker',
+    ],
+    features: [
+      'Supervised ML spoilage-risk classifier comparing Logistic Regression, Random Forest, and Gradient Boosting.',
+      'Expiry-aware multi-criteria recipe recommender prioritizing high-risk items with 0% allergen violation enforcement.',
+      'Transparent waste analytics tracking consumed vs. discarded outcomes and discard reasons.',
+      'Unified Flask REST API serving a 5-module React 18 SPA with model transparency metrics.',
+    ],
+    highlights: [
+      '94.40% held-out test accuracy & 0.9876 ROC-AUC (Random Forest champion)',
+      '+25% perishable rescue improvement over overlap-only baseline',
+      '42 automated backend, ML, and integration tests passing via pytest',
+    ],
+    architecture: {
+      title: 'ML Spoilage & Recommendation Pipeline',
+      nodes: [
+        { label: 'React 18 + Vite UI', detail: 'Inventory, Risk Flags & Recipe Explorer' },
+        { label: 'Flask REST API', detail: 'SQLAlchemy ORM & Schema Validation' },
+        { label: 'Random Forest Classifier', detail: '3-Day Spoilage Risk Calibration' },
+        { label: 'Allergen-Safe Ranker', detail: 'Multi-Criteria Perishable Rescue Scoring' },
+      ],
+    },
+    githubUrl: 'https://github.com/OmUgale3654/WasteLess-AI',
+  },
+  {
+    id: 'cropguard-ai',
+    name: 'CropGuard AI',
+    tagline: 'AI-Powered Agricultural Crop Health & Decision Support Initiative',
+    status: 'Repository Initialized',
+    description:
+      'Agricultural AI project repository created under OmUgale3654 on GitHub. Currently initialized as a public repository placeholder while implementation and documentation are being prepared.',
+    technologies: ['Python', 'Artificial Intelligence', 'Generative AI'],
+    features: [
+      'Public repository initialized at github.com/OmUgale3654/cropguard-ai.',
+      'Codebase, architecture details, and model evaluation artifacts will be published as development progresses.',
+    ],
+    githubUrl: 'https://github.com/OmUgale3654/cropguard-ai',
+  },
+];

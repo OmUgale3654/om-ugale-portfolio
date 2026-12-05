@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#09090B"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="url(#borderGrad)" stroke-width="1.5"/>
+  <path d="M23.5 21C17.1487 21 12 25.9249 12 32C12 38.0751 17.1487 43 23.5 43C29.8513 43 35 38.0751 35 32C35 25.9249 29.8513 21 23.5 21ZM23.5 38.2C19.8787 38.2 17 35.4242 17 32C17 28.5758 19.8787 25.8 23.5 25.8C27.1213 25.8 30 28.5758 30 32C30 35.4242 27.1213 38.2 23.5 38.2Z" fill="#F4F4F6"/>
+  <path d="M39 21.5H44V34.2C44 36.85 45.45 38.3 47.6 38.3C49.75 38.3 51.2 36.85 51.2 34.2V21.5H56.2V34.3C56.2 39.75 52.65 43 47.6 43C42.55 43 39 39.75 39 34.3V21.5Z" fill="url(#accentGrad)"/>
+  <defs>
+    <linearGradient id="borderGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6366F1" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#38BDF8" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="39" y1="21.5" x2="56.2" y2="43" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#818CF8"/>
+      <stop offset="1" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+</svg>
