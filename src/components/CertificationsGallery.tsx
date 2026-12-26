@@ -80,6 +80,7 @@ export function CertificationsGallery() {
     return [...filtered].sort((a, b) => {
       if (sortBy === 'featured') {
         if (a.redirectOnClick !== b.redirectOnClick) return a.redirectOnClick ? -1 : 1;
+        if (a.redirectOnClick && b.redirectOnClick) return 0;
         if (a.featured !== b.featured) return a.featured ? -1 : 1;
         return b.issueDate.localeCompare(a.issueDate);
       }

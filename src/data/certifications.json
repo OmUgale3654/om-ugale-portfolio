@@ -1,5 +1,5 @@
 {
-  "totalCount": 30,
+  "totalCount": 31,
   "deduplicatedRemoved": [
     {
       "removedFilename": "aiml certi.pdf",
@@ -35,6 +35,32 @@
       "originalPath": "./portfolio-assets/certifications/AWS Certificate.png",
       "thumbUrl": "/assets/certifications/thumbs/aws-certified-solutions-architect-associate.webp",
       "fullUrl": "/assets/certifications/full/aws-certified-solutions-architect-associate.webp"
+    },
+    {
+      "id": "claude-certified-developer-foundations",
+      "title": "Claude Certified Developer - Foundations",
+      "issuer": "Anthropic",
+      "accreditation": null,
+      "issueDate": "2026-12-26",
+      "displayDate": "Dec 26, 2026",
+      "expirationDate": "Dec 26, 2027",
+      "credentialId": "38322b29-0300-40d0-8eec-7c41e74c978a",
+      "verificationUrl": "https://www.credly.com/earner/earned/badge/38322b29-0300-40d0-8eec-7c41e74c978a",
+      "redirectOnClick": true,
+      "category": "Generative AI",
+      "skills": [
+        "Claude API",
+        "Anthropic SDK",
+        "Prompt Engineering",
+        "Tool Use",
+        "LLM Integration"
+      ],
+      "duration": null,
+      "featured": true,
+      "originalFilename": "Claude Certified Developer - Foundations.png",
+      "originalPath": "./portfolio-assets/certifications/Claude Certified Developer - Foundations.png",
+      "thumbUrl": "/assets/certifications/thumbs/claude-certified-developer-foundations.webp",
+      "fullUrl": "/assets/certifications/full/claude-certified-developer-foundations.webp"
     },
     {
       "id": "udemy-rust-programming",
